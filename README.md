@@ -9,6 +9,11 @@ source-linked chronology with [`docchrono==0.1.0`](https://pypi.org/project/docc
 It uses plain text, Markdown, and an RFC 822 email, makes no cloud-AI calls, and prints the exact
 source quote, raw character offsets, and SHA-256 digest behind every extracted event.
 
+> **Version scope** — This example pins DocChrono 0.1.0, an alpha release.
+> The [reviewed contract walkthrough](https://github.com/docchrono/docchrono/tree/812a11a1af706e93a26dce20275fe2f4ee8f7107/examples/contract-review)
+> uses a [separate development checkout](https://github.com/docchrono/docchrono/pull/9).
+> [Browse the examples](https://github.com/docchrono#examples).
+
 > [!IMPORTANT]
 > Every person, organization, email address, account, case, and event in this repository is
 > synthetic. `example.test` is a reserved example domain. Do not treat this demonstration as a
@@ -168,7 +173,7 @@ The tests prove that:
 
 1. the demo output exactly matches `expected_output.txt`;
 2. committed fixtures match the generator byte-for-byte;
-3. the build consumes the production `docchrono==0.1.0` distribution;
+3. the build uses the pinned `docchrono==0.1.0` distribution;
 4. all three formats parse successfully and every event is dated; and
 5. every event's quote, offsets, document digest, and source bytes agree.
 
@@ -185,7 +190,7 @@ full commit SHA, and the workflow has read-only repository permissions.
 ├── demo.py                   # DocChrono build and report
 ├── expected_output.txt       # golden output from docchrono 0.1.0
 ├── generate_data.py          # deterministic fixture generator/checker
-├── requirements.txt          # production release pin
+├── requirements.txt          # published 0.1.0 pin
 └── requirements-dev.txt      # test dependencies
 ```
 
@@ -196,7 +201,8 @@ full commit SHA, and the workflow has read-only repository permissions.
 - Extracted events are provisional source claims, not independently verified facts.
 - The example does not demonstrate contradiction detection, semantic search, OCR, spreadsheets,
   visualization, or a general OWL/RDF ontology; those are not DocChrono 0.1.0 features.
-- The email communication event is structural: it comes from `From`, `To`, and `Date` headers.
+- The historical `EMAIL_SENT` proposal comes from the message headers. Its date describes
+  the message. Verify transport, receipt and incident time independently.
 - Identical inputs and software versions are required for byte-for-byte golden output.
 
 For the package API and its complete limits, see the
